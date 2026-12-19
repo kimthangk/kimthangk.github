@@ -34,13 +34,14 @@ type Group = { id: string; name: string; projects: Project[] }
 const groups: Group[] = [
   {
     id: 'product',
-    name: 'Product',
+    name: 'Products and prototypes',
     projects: [
       {
         id: 'lewell',
         title: 'LeWell',
         kind: 'App, 2026 – now',
-        summary: 'A development system for building the capabilities of a healthy life. It makes learning and doing what’s good for you easier and more fun, through journeys of short lessons, review and guided practice across 20 areas of mental and physical well-being, with Lewy, our mascot, along the way',        shots: [
+        summary: 'An app that helps people build the skills of a healthy life, turning peer-reviewed science into short lessons, review and practice across 20 areas of well-being',
+        shots: [
           { src: '/video/app-demo.webm', alt: 'A walk-through of the LeWell app', kind: 'phone', w: 390, h: 844, video: true, poster: '/img/app-demo-poster.webp' },
           { src: '/img/journey-sleep.webp', alt: 'The Sleep journey', kind: 'journey', w: 420, h: 909 },
           { src: '/img/journey-joy.webp', alt: 'The Joy journey', kind: 'journey', w: 420, h: 909 },
@@ -63,20 +64,19 @@ const groups: Group[] = [
           { src: '/video/lewy-calm-v2.mp4', alt: 'Lewy short: awake in the hospital chair before Dad’s surgery', kind: 'short', w: 540, h: 960, video: true, poster: '/img/lewy-calm-v2-poster.webp' },
           { src: '/video/lewy-metabolism-v2.mp4', alt: 'Lewy short: your partner snaps at 4 p.m. every day', kind: 'short', w: 540, h: 960, video: true, poster: '/img/lewy-metabolism-v2-poster.webp' },
         ],
-        role: 'Co-founder and CEO. Concept, research, product and UX design, building the app for iOS and Android, and the distribution system that brings people to it',
-        novel: 'Designed around the experience of changing a habit. Each topic moves from understanding to doing: Discover explains the science in plain words, Review checks it, Try it turns it into practice. Journeys, stars and a mascot make it feel like play rather than homework, and every lesson is drawn from peer-reviewed evidence across psychology, neuroscience, physiology, nutrition and exercise science',
+        role: 'Co-founder and CEO: concept, research, product design, building the iOS and Android app, and the content system that brings people to it',
+        novel: 'Each topic moves from understanding to doing (Discover, Review, Try it), with journeys and a mascot that make it feel like play rather than homework',
         outcome: (
           <ul className="facts">
-            <li>1,000+ people learning and practicing the skills of living well (November 2026)</li>
-            <li>Rated 4.8 out of 5 by learners on Google Play</li>
-            <li>The same useful science reaching people on social media</li>
+            <li>1,000+ learners (November 2026)</li>
+            <li>Rated 4.8 out of 5 on Google Play</li>
           </ul>
         ),
         note: 'Supported by the Claude for Startups program and an ElevenLabs Startup Grant',
         captions: {
-          journey: 'The app in use, next to six of its journeys (sleep, joy, metabolism, calm, habits and reframing) and the lesson, review and practice inside a topic',
+          journey: 'The app in use, six of its journeys, and a lesson, review question and practice inside a topic',
           phone: 'The app in use: a journey, then a lesson that explains the science, a review question and a practice',
-          tile: 'The distribution system I built: Lewy-led carousels and short videos that bring the same evidence to people where they scroll, every claim checked against peer-reviewed research',
+          tile: 'The content system I built: Lewy carousels and short videos, every claim checked against peer-reviewed research',
         },
         appLinks: [
           { label: 'lewell.app', href: 'https://lewell.app' },
@@ -96,10 +96,10 @@ const groups: Group[] = [
       {
         id: 'jamai',
         title: 'JamAI',
-        kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab, 2026',
-        summary: 'Schools judge understanding from written answers, and that fails in two directions. With AI writing the answers, students can look like they understand more than they do: false mastery. Students with learning disabilities can understand more than they can write, so their answers show less than they know. JamAI assesses the thinking, not the answer. Three tutors you hold, an artist, an engineer and a philosopher, debate homework out loud with students aged 12 to 18, ask questions and never give the answer, and the teacher sees each student’s reasoning, so understanding is neither overestimated nor underestimated',
-        role: 'Led the idea: defined the problem and designed the solution, then pitched it to the judges. The team built the prototype',
-        novel: 'Speech and movement instead of writing as the evidence of learning: students explain out loud, tilt to agree or disagree, shake for a harder question and flip the tutor over when stuck, and every gesture also works by voice or button. Safeguards built in from the start: consent from parents and students, no camera, no stored voice recordings, accents and pauses never marked wrong, and the teacher, not the AI, gives the mark. Three tutors share the same electronics and code, in Thai and English',
+        kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab AI & Robotics Hackathon, 2026',
+        summary: 'A handheld AI tutor that judges understanding from how students reason out loud, not from written answers, which AI can fake and which hide what students with learning disabilities know',
+        role: 'Led the idea and the pitch, as one of a six-member team; the team built the prototype',
+        novel: 'Speech and gesture as the evidence of learning, with privacy and fairness safeguards built in, and the teacher, not the AI, giving the mark',
         outcome: '2nd runner-up',
         photos: {
           hero: { src: '/img/jamai-device.webp', alt: 'The JamAI tutor prototype held in a hand: a blue 3D-printed case with a smiling face in glasses on its screen', w: 1200, h: 900 },
@@ -114,7 +114,7 @@ const groups: Group[] = [
               { src: '/img/jamai-dashboard.webp', alt: 'The teacher’s JamAI dashboard, showing each tutor’s sessions and the thinking moves found across the class', w: 800, h: 600 },
             ],
           ],
-          caption: 'The working prototype and a demo of a tutoring session, 2nd runner-up, the team pitching to the judges, its case being printed, and the teacher’s view of each student’s reasoning',
+          caption: 'The prototype, a tutoring demo, the award, the pitch, the printed case and the teacher’s view of each student’s reasoning',
         },
       },
     ],
@@ -128,39 +128,37 @@ const groups: Group[] = [
         title: 'MIKE: mechanistic interpretability and knowledge editing in LLMs',
         kind: 'AI research, Algoverse, 2026',
         firstPage: { src: '/img/paper-mike.webp', href: 'https://doi.org/10.1016/j.ipm.2026.105292', w: 600, h: 874 },
-        summary: 'A method for updating facts inside a large language model, edit after edit, without the model breaking down, with an analysis of how edited models use new facts in multi-hop questions',
-        role: 'Ran the mechanistic interpretability analysis of post-edit multi-hop reasoning, as one of a six-member team',
-        novel: 'Recomputing the editing target layer by layer kept models coherent across 1,479 sequential edits where the standard method collapsed. Mechanistic interpretability methods then traced where edited facts surface inside the model',
-        outcome: <>Published in <i>Information Processing &amp; Management</i> (2027)</>,
-        links: [{ label: 'Paper', href: 'https://doi.org/10.1016/j.ipm.2026.105292' }],
+        summary: 'A way to keep editing facts inside a large language model without it breaking down, plus an analysis of how edited models use those facts',
+        role: 'Ran the interpretability analysis (activation patching, attention knockout), as one of six authors',
+        novel: 'Models stayed coherent across 1,479 edits where the standard method collapsed',
+        outcome: <>Published in <A href="https://doi.org/10.1016/j.ipm.2026.105292"><i>Information Processing &amp; Management</i></A> (2027)</>,
       },
       {
         id: 'emotion',
         title: 'Naturalistic emotion data and deep learning',
         kind: 'Theory paper, Oxford, 2024',
         firstPage: { src: '/img/paper-psychres.webp', href: 'https://doi.org/10.1007/s00426-024-02068-y', w: 600, h: 797 },
-        summary: 'An argument that naturalistic, multimodal emotion data analyzed with deep learning can advance the theoretical understanding of emotion',
+        summary: 'A theory paper arguing that deep learning on real-world, multimodal emotion data can help settle long-running disputes about what emotions are',
         role: 'Sole author',
-        novel: 'Connects machine learning and real-world emotion data to emotion theory, a question at the meeting point of psychology and affective computing',
-        outcome: <>Published in <i>Psychological Research</i> (2025)</>,
-        links: [{ label: 'Paper', href: 'https://doi.org/10.1007/s00426-024-02068-y' }],
+        novel: 'Proposes testing questions such as whether emotion categories are innate or learned with data on experience, context, physiology and behavior, and names the bottleneck: collecting that data together in everyday life',
+        outcome: <>Published in <A href="https://doi.org/10.1007/s00426-024-02068-y"><i>Psychological Research</i></A> (2025)</>,
       },
       {
         id: 'arts',
         title: 'Arts, activity and well-being in later life',
         kind: 'Population health research, UCL, 2022 – 2023',
-        summary: 'A longitudinal analysis of a large cohort study on how arts engagement and physical activity relate to well-being in adults over 50, with Daisy Fancourt’s group',
-        role: 'Led the analysis: conceptualization, data cleaning, analysis in Stata and manuscript. Also co-created a database of population studies on arts and health',
-        novel: 'Looks at arts engagement and physical activity together over time. The database was the first global map of population studies on arts and health',
-        outcome: 'Presented at the 2023 Health Challenge Thailand Conference; researchers used the database to establish arts-health associations across countries',
+        summary: 'A longitudinal analysis of how arts engagement and physical activity relate to well-being in adults over 50, with Daisy Fancourt’s group',
+        role: 'Led the analysis (Stata) and the manuscript; co-created a database of population studies on arts and health',
+        novel: 'Studies arts and physical activity together over time; the database was the first global map of this research',
+        outcome: 'Presented at the 2023 Health Challenge Thailand Conference; the database is used by researchers across countries',
       },
       {
         id: 'giving',
         title: 'Compassion and effective giving',
         kind: 'Psychology research, Oxford, 2023 – 2024',
-        summary: 'How compassion and impartial beneficence shape how much people donate and how effectively, studied in the Experimental Philosophical Bioethics lab with Brian Earp',
-        role: 'Led the study: research question, experimental design, preregistration, online data collection (Qualtrics, Prolific), analysis in R and write-up',
-        novel: 'Brings moral philosophy’s distinction between feeling for others and caring about everyone equally into a behavioral experiment on charitable giving',
+        summary: 'A preregistered experiment on how compassion and impartial concern for everyone shape how much people give and how effectively, with Brian Earp at Oxford',
+        role: 'Led the study: question, design, preregistration, data collection (Prolific) and analysis in R',
+        novel: 'Tests moral philosophy’s distinction between feeling for others and caring about everyone equally in charitable giving decisions',
         outcome: 'MSc thesis; manuscript in preparation',
       },
     ],
@@ -173,13 +171,13 @@ const groups: Group[] = [
         id: 'instagram',
         title: 'Creating evidence-based content on living well',
         kind: <>Science communication, <A href="https://www.instagram.com/kimthangk/">@kimthangk</A></>,
-        summary: 'Talking videos on building a healthy, happy and meaningful life',
-        role: 'Creator: ideas, scripts, filming and editing, increasingly with AI agents in the edit',
-        novel: 'Turns research from psychology, neuroscience, physiology, nutrition and exercise science into short videos people watch casually on their phone and come away with something useful',
+        summary: 'Short talking videos that turn research on health and happiness into something people can use',
+        role: 'Creator: ideas, scripts, filming and editing',
+        novel: 'Research from psychology, neuroscience, nutrition and exercise science, made for casual watching on a phone',
         outcome: (
           <ul className="facts">
             <li>Influencing millions of viewers with practical, evidence-based ways to live well</li>
-            <li>100K+ followers gained in 40 days</li>
+            <li>100K+ followers in 40 days</li>
           </ul>
         ),
         profile: 'https://www.instagram.com/kimthangk/',
@@ -189,8 +187,8 @@ const groups: Group[] = [
 ]
 
 const openSource = [
-  { name: 'openreply', href: 'https://github.com/diwennee/openreply', text: 'contributed two-link DM buttons, a follow-gate and keyword-matched replies to an open-source comment-to-DM tool (3.5K+ stars)' },
-  { name: 'buildwithclaude', href: 'https://github.com/davepoon/buildwithclaude', text: 'contributed an animated desktop theme to a hub of Claude Code extensions (3.8K+ stars)' },
+  { name: 'openreply', href: 'https://github.com/diwennee/openreply', text: 'two-link DM buttons, a follow-gate and keyword replies for a comment-to-DM tool (3.5K+ stars)' },
+  { name: 'buildwithclaude', href: 'https://github.com/davepoon/buildwithclaude', text: 'an animated desktop theme for a Claude Code extensions hub (3.8K+ stars)' },
   { name: 'lil-agents-windows', href: 'https://github.com/kimthangk/lil-agents-windows', text: 'tiny AI companions that walk above the Windows taskbar' },
 ]
 
@@ -345,7 +343,7 @@ function Case({ p }: { p: Project }) {
       )}
       {p.shots && <Shots shots={p.shots} captions={p.captions} skipPhones={!!(p.cover || p.appLinks)} contentLinks={p.contentLinks} />}
       <dl className="case-facts">
-        <div><dt>Role</dt><dd>{p.role}</dd></div>
+        <div><dt>My contribution</dt><dd>{p.role}</dd></div>
         <div><dt>What’s new</dt><dd>{p.novel}</dd></div>
         <div><dt>Outcome</dt><dd>{p.outcome}</dd></div>
       </dl>
@@ -381,7 +379,6 @@ export default function Portfolio() {
 
         <section id="open-source" className="glass">
           <h2>Open source and side projects</h2>
-          <p className="group-intro">Small things I build to learn, mostly with AI agents</p>
           <ul className="list">
             {openSource.map((p) => (
               <li key={p.name}>
