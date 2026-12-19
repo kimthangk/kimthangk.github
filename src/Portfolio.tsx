@@ -98,7 +98,7 @@ const groups: Group[] = [
         title: 'JamAI',
         kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab AI & Robotics Hackathon, 2026',
         summary: 'A handheld AI tutor that judges understanding from how students reason out loud, not from written answers, which AI can fake and which hide what students with learning disabilities know',
-        role: 'Led the idea and the pitch, as one of a six-member team; the team built the prototype',
+        role: 'Framed the problem, designed the solution and set the team’s direction; the team built the prototype',
         novel: 'Speech and gesture as the evidence of learning, with privacy and fairness safeguards built in, and the teacher, not the AI, giving the mark',
         outcome: '2nd runner-up',
         photos: {
