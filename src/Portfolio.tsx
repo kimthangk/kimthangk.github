@@ -21,9 +21,13 @@ type Project = {
   firstPage?: { src: string; href: string; w: number; h: number }
   appLinks?: { label: string; href: string }[]
   contentLinks?: { label: string; href: string }[]
+  photos?: Photos
 }
 
 type Captions = { phone?: string; tile?: string; journey?: string }
+
+type Photo = { src: string; alt: string; w: number; h: number }
+type Photos = { hero: Photo; demo?: Photo & { poster: string }; rows: Photo[][]; caption?: string }
 
 type Group = { id: string; name: string; projects: Project[] }
 
@@ -36,8 +40,7 @@ const groups: Group[] = [
         id: 'lewell',
         title: 'LeWell',
         kind: 'App, 2026 – now',
-        summary: 'A development system for building the capabilities of a healthy life. It makes learning and doing what’s good for you easier and more fun, through journeys of short lessons, review and guided practice across 20 areas of mental and physical well-being, with Lewy, our mascot, along the way',
-        shots: [
+        summary: 'A development system for building the capabilities of a healthy life. It makes learning and doing what’s good for you easier and more fun, through journeys of short lessons, review and guided practice across 20 areas of mental and physical well-being, with Lewy, our mascot, along the way',        shots: [
           { src: '/video/app-demo.webm', alt: 'A walk-through of the LeWell app', kind: 'phone', w: 390, h: 844, video: true, poster: '/img/app-demo-poster.webp' },
           { src: '/img/journey-sleep.webp', alt: 'The Sleep journey', kind: 'journey', w: 420, h: 909 },
           { src: '/img/journey-joy.webp', alt: 'The Joy journey', kind: 'journey', w: 420, h: 909 },
@@ -70,7 +73,6 @@ const groups: Group[] = [
           </ul>
         ),
         note: 'Supported by the Claude for Startups program and an ElevenLabs Startup Grant',
-        cover: { src: '/img/lewell-card-iphone-v2.webp', alt: 'LeWell: Get better at what matters to you, with the app’s Joy journey on an iPhone', href: 'https://lewell.app' },
         captions: {
           journey: 'The app in use, next to six of its journeys (sleep, joy, metabolism, calm, habits and reframing) and the lesson, review and practice inside a topic',
           phone: 'The app in use: a journey, then a lesson that explains the science, a review question and a practice',
@@ -90,6 +92,30 @@ const groups: Group[] = [
           { label: 'X', href: 'https://x.com/LWell72169' },
           { label: 'LinkedIn', href: 'https://www.linkedin.com/company/lewellapp/' },
         ],
+      },
+      {
+        id: 'jamai',
+        title: 'JamAI',
+        kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab, 2026',
+        summary: 'Schools judge understanding from written answers, and that fails in two directions. With AI writing the answers, students can look like they understand more than they do: false mastery. Students with learning disabilities can understand more than they can write, so their answers show less than they know. JamAI assesses the thinking, not the answer. Three tutors you hold, an artist, an engineer and a philosopher, debate homework out loud with students aged 12 to 18, ask questions and never give the answer, and the teacher sees each student’s reasoning, so understanding is neither overestimated nor underestimated',
+        role: 'Led the idea: defined the problem and designed the solution, then pitched it to the judges. The team built the prototype',
+        novel: 'Speech and movement instead of writing as the evidence of learning: students explain out loud, tilt to agree or disagree, shake for a harder question and flip the tutor over when stuck, and every gesture also works by voice or button. Safeguards built in from the start: consent from parents and students, no camera, no stored voice recordings, accents and pauses never marked wrong, and the teacher, not the AI, gives the mark. Three tutors share the same electronics and code, in Thai and English',
+        outcome: '2nd runner-up',
+        photos: {
+          hero: { src: '/img/jamai-device.webp', alt: 'The JamAI tutor prototype held in a hand: a blue 3D-printed case with a smiling face in glasses on its screen', w: 1200, h: 900 },
+          demo: { src: '/video/jamai-demo.mp4', poster: '/img/jamai-demo-poster.webp', alt: 'Demo: Tesla, the engineer tutor, asks before sharing with the teacher, then questions a student about why a guitar string’s pitch rises until he explains it himself, and the teacher sees his reasoning', w: 1280, h: 720 },
+          rows: [
+            [
+              { src: '/img/jamai-award.webp', alt: 'Kim holding the 2nd Runner-up sign and trophy at the Bangkok Bank x MIT Media Lab AI & Robotics Hackathon', w: 800, h: 450 },
+              { src: '/img/jamai-team.webp', alt: 'The six-person JamAI team with their trophies and the 2nd Runner-up sign', w: 800, h: 450 },
+            ],
+            [
+              { src: '/img/jamai-printing.webp', alt: 'A 3D printer printing the tutor’s blue case', w: 800, h: 600 },
+              { src: '/img/jamai-dashboard.webp', alt: 'The teacher’s JamAI dashboard, showing each tutor’s sessions and the thinking moves found across the class', w: 800, h: 600 },
+            ],
+          ],
+          caption: 'The working prototype and a demo of a tutoring session, 2nd runner-up with the team, its case being printed, and the teacher’s view of each student’s reasoning',
+        },
       },
     ],
   },
@@ -268,6 +294,24 @@ function Case({ p }: { p: Project }) {
       <p className="case-kind">{p.kind}</p>
       <p className="case-summary">{p.summary}</p>
       {p.note && <p className="case-note">{p.note}</p>}
+      {p.photos && (
+        <figure className="media-group case-photos">
+          <div className="photo-lead">
+            <img className="photo" src={p.photos.hero.src} alt={p.photos.hero.alt} loading="lazy" width={p.photos.hero.w} height={p.photos.hero.h} />
+            {p.photos.demo && (
+              <video className="photo photo-demo" src={p.photos.demo.src} poster={p.photos.demo.poster} controls preload="metadata" playsInline aria-label={p.photos.demo.alt} width={p.photos.demo.w} height={p.photos.demo.h} />
+            )}
+          </div>
+          <div className="photo-strip">
+            {p.photos.rows.flat().map((s) => (
+              <a key={s.src} href={s.src} target="_blank" rel="noopener noreferrer" className="photo-link" aria-label={`Open full image: ${s.alt}`}>
+                <img className="photo" src={s.src} alt={s.alt} loading="lazy" width={s.w} height={s.h} />
+              </a>
+            ))}
+          </div>
+          {p.photos.caption && <figcaption>{p.photos.caption}</figcaption>}
+        </figure>
+      )}
       {p.firstPage && (
         <a href={p.firstPage.href} target="_blank" rel="noopener noreferrer" className="paper-thumb" aria-label="Read the paper">
           <img src={p.firstPage.src} alt={`First page of ${p.title}`} loading="lazy" width={p.firstPage.w} height={p.firstPage.h} />
@@ -278,11 +322,11 @@ function Case({ p }: { p: Project }) {
           <img className="card" src={p.cover.src} alt={p.cover.alt} loading="lazy" width="1200" height="630" />
         </a>
       )}
-      {p.cover && (() => {
+      {(p.cover || p.appLinks) && (() => {
         const rec = p.shots?.find((s) => s.kind === 'phone' && s.video)
         const nine = p.shots?.filter((s) => s.kind === 'journey') ?? []
         return (
-          <figure className="media-group">
+          <figure className="media-group app-media">
             <div className="app-row">
               {rec && <video className="phone" src={rec.src} poster={rec.poster} autoPlay muted loop playsInline aria-label={rec.alt} width={rec.w} height={rec.h} />}
               <div className="nine">
@@ -299,7 +343,7 @@ function Case({ p }: { p: Project }) {
           <img src="/img/ig-profile.webp" alt="The @kimthangk Instagram profile: 131K followers and a grid of reels with their view counts" loading="lazy" width="700" height="908" />
         </a>
       )}
-      {p.shots && <Shots shots={p.shots} captions={p.captions} skipPhones={!!p.cover} contentLinks={p.contentLinks} />}
+      {p.shots && <Shots shots={p.shots} captions={p.captions} skipPhones={!!(p.cover || p.appLinks)} contentLinks={p.contentLinks} />}
       <dl className="case-facts">
         <div><dt>Role</dt><dd>{p.role}</dd></div>
         <div><dt>What’s new</dt><dd>{p.novel}</dd></div>

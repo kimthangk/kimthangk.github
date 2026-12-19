@@ -214,6 +214,8 @@ video { max-width: 100%; height: auto; }
 .grid-journeys .phone { border-radius: 12px; }
 @media (max-width: 700px) { .grid-journeys { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cover-card { display: block; margin-top: 20px; }
+.app-media { margin-top: 20px; }
+.cover-card + .app-media { margin-top: 0; }
 .cover-card .card { margin-top: 0; }
 .app-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 600px; margin-top: 14px; align-items: start; }
 .app-row .phone { border-radius: 18px; }
@@ -258,6 +260,34 @@ video { max-width: 100%; height: auto; }
 .paper-thumb img { width: 100%; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 28px -20px rgba(48, 55, 44, 0.45); transition: transform 0.15s ease; background: #fff; }
 .paper-thumb:hover img { transform: translateY(-2px); }
 .profile-btn { margin: 14px 0 4px; }
+/* Project photos: the prototype and its demo side by side, then a strip of small thumbnails */
+.case-photos { margin-top: 20px; }
+.photo { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.photo-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.photo-lead .photo { aspect-ratio: 4 / 3; height: 100%; object-fit: cover; }
+.photo-lead .photo-demo { object-fit: contain; background: #000; }
+.photo-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.photo-strip .photo { aspect-ratio: 16 / 10; height: auto; object-fit: cover; transition: transform 0.15s ease; }
+.photo-link { display: block; }
+.photo-link:hover .photo, .photo-link:focus-visible .photo { transform: translateY(-2px); }
+@media (max-width: 560px) {
+  .photo-lead { grid-template-columns: 1fr; }
+  .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Portfolio type hierarchy: title > summary > facts > captions and labels */
+.pf-cards .case-title { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 4px; }
+.pf-cards .case-kind { font-size: 0.875rem; line-height: 1.45; margin-bottom: 14px; }
+.pf-cards .case-summary { font-size: 1.03rem; line-height: 1.6; }
+.pf-cards .case-facts { gap: 0; margin-top: 22px; }
+.pf-cards .case-facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 16px; border-top-width: 1px; padding: 12px 0; }
+.pf-cards .case-facts dt { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: #c9c4d2; margin: 2px 0 0; }
+.pf-cards .case-facts dd { font-size: 0.92rem; line-height: 1.55; }
+.pf-cards figcaption { font-size: 0.82rem; line-height: 1.45; }
+@media (max-width: 600px) {
+  .pf-cards .case-facts div { grid-template-columns: 1fr; gap: 4px; }
+  .pf-cards .case-title { font-size: 1.5rem; }
+}
 .ig-shot { display: block; max-width: 520px; margin-top: 14px; }
 .ig-shot img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
 /* Home: the city-tour backdrop from the LeWell theme for Claude stays fixed behind the
@@ -399,7 +429,7 @@ html { scroll-behavior: smooth; }
 .pf-cards .case-facts div { border-top-color: rgba(255, 255, 255, 0.3); }
 .pf-cards .case-facts dd, .pf-cards .case-facts li { color: #e6e2d8; }
 .pf-cards .toc { margin-top: 12px; }
-.pf-cards .phone, .pf-cards .nine, .pf-cards .short, .pf-cards .tile, .pf-cards .card, .pf-cards .ig-shot img, .pf-cards .paper-thumb img { border-color: rgba(255, 255, 255, 0.14); }
+.pf-cards .phone, .pf-cards .nine, .pf-cards .short, .pf-cards .tile, .pf-cards .card, .pf-cards .ig-shot img, .pf-cards .paper-thumb img, .pf-cards .photo { border-color: rgba(255, 255, 255, 0.14); }
 .pf-cards .nine { background: rgba(255, 255, 255, 0.14); }
 .pf-cards .app-row, .pf-cards .content-row { max-width: none; }
 @media (max-width: 760px) { .pf-cards .case-facts { grid-template-columns: 1fr; gap: 14px; } }
