@@ -107,14 +107,14 @@ const groups: Group[] = [
           rows: [
             [
               { src: '/img/jamai-award.webp', alt: 'Kim holding the 2nd Runner-up sign and trophy at the Bangkok Bank x MIT Media Lab AI & Robotics Hackathon', w: 800, h: 450 },
-              { src: '/img/jamai-team.webp', alt: 'The six-person JamAI team with their trophies and the 2nd Runner-up sign', w: 800, h: 450 },
+              { src: '/img/jamai-pitch.webp', alt: 'The JamAI team pitching on stage in front of the slide ‘A future where every student has a way in’, with the three tutors on screen', w: 720, h: 540 },
             ],
             [
               { src: '/img/jamai-printing.webp', alt: 'A 3D printer printing the tutor’s blue case', w: 800, h: 600 },
               { src: '/img/jamai-dashboard.webp', alt: 'The teacher’s JamAI dashboard, showing each tutor’s sessions and the thinking moves found across the class', w: 800, h: 600 },
             ],
           ],
-          caption: 'The working prototype and a demo of a tutoring session, 2nd runner-up with the team, its case being printed, and the teacher’s view of each student’s reasoning',
+          caption: 'The working prototype and a demo of a tutoring session, 2nd runner-up, the team pitching to the judges, its case being printed, and the teacher’s view of each student’s reasoning',
         },
       },
     ],
